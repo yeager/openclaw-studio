@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     }
 
     adapter = new OpenClawGatewayAdapter({
-      loadSettings: () => ({ url, token }),
+      loadSettings: () => ({ url, token, allowSelfSignedCerts: body?.gateway?.allowSelfSignedCerts === true }),
     });
     await adapter.start();
     return NextResponse.json({
