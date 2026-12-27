@@ -37,6 +37,7 @@ const normalizeGatewaySettings = (settings: ReturnType<typeof loadStudioSettings
   return {
     url: typeof gateway?.url === "string" ? gateway.url.trim() : "",
     token: typeof gateway?.token === "string" ? gateway.token.trim() : "",
+    allowSelfSignedCerts: gateway?.allowSelfSignedCerts === true,
   };
 };
 
@@ -46,7 +47,8 @@ const gatewaySettingsChanged = (
 ) => {
   const left = normalizeGatewaySettings(previous);
   const right = normalizeGatewaySettings(next);
-  return left.url !== right.url || left.token !== right.token;
+  return left.url !== right.url || left.token !== right.token ||
+    left.allowSelfSignedCerts !== right.allowSelfSignedCerts;
 };
 
 const hasGatewayConfiguration = (settings: ReturnType<typeof loadStudioSettings>) => {
